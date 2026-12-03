@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 4.4)
+
+# 1. 使用 CMake 4.4 系列的 UUID，必须在 project() 之前
+set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
+
+project(ilovecs LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# 2. 全局启用 import std 支持
+set(CMAKE_CXX_MODULE_STD ON)
+
+# 3. 确保使用 libc++
+add_compile_options(-stdlib=libc++)
+
+# 4. 自动收集 src 下的所有 .cpp 文件
+file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
+
+add_executable(app ${APP_SOURCES})
