@@ -52,11 +52,22 @@ void StringLinkedList::removeFront(){
     head = old->next;
     delete old;
 }
-
+//------------------------------------
 //generic singly lst
+template <typename E>
+class SNode;
 
 template <typename E>
 class SLinkList{
+public:
+    SLinkList();
+    ~SLinkList();
+    bool empty() const;
+    const E& front() const;//return front elems
+    void addFront(const E& e);
+    void removeFront();
+private:
+    SNode<E>* head;    
 
 };
 
@@ -68,3 +79,23 @@ class SNode{
         friend class SLinkList<E>;
 };
 
+template <typename E>
+SLinkList<E>::SLinkList()
+:head(NULL){}
+
+template <typename E>
+bool SLinkList<E>::empty() const{
+    return head==nullptr;
+}
+
+template <typename E>
+const E& SLinkList<E>::front() const{
+    return head->elem;
+}
+
+template <typename E>
+void SLinkList<E>::removeFront(){
+    SNode<E>* old=head;
+    head=old->next;
+    delete old;
+}
