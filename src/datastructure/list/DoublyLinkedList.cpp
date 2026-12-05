@@ -44,6 +44,10 @@ bool DLinkedList::empty() const{
     return header->next  == trailer;
 }
 
-const elem& DLinkedList::front() const{
+const elem& DLinkedList::front() const{// get back elem
     return header->next->elem;
+}
+
+const elem &DLinkedList::back() const{
+    return trailer->prev->elem;
 }
