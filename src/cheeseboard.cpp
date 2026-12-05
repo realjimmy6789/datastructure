@@ -1,7 +1,7 @@
 #include <cstdlib>
 #include <iostream>
 const int x=1,O=-1,EMPTY=0;
-
+namespace {
 int board[3][3];
 int current_player;
 
@@ -57,4 +57,6 @@ void printboard(){
             std::cout <<"\n-+-+-\n";
         }
     }
+}
+
 }
