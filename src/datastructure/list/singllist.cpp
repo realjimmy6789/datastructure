@@ -99,3 +99,18 @@ void SLinkList<E>::removeFront(){
     head=old->next;
     delete old;
 }
+
+template <typename E>
+SLinkList<E>::~SLinkList(){//deconstructor
+    while (!empty())
+    removeFront();
+}
+
+template <typename E>
+void SLinkList<E>::addFront(const E& e){
+    auto v=new SNode<E>;
+    v->elem =e;
+    v->next =head;
+    head = v;
+}
+
