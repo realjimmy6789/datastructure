@@ -51,3 +51,37 @@ const elem& DLinkedList::front() const{// get back elem
 const elem &DLinkedList::back() const{
     return trailer->prev->elem;
 }
+
+//insert new node before v
+void DLinkedList::add(DNode* v,const elem& e){
+    DNode* u=new DNode;
+    u->elem =e;//create a new node before e 
+    u->next = v;//link u in between v
+    u->prev = v->prev;
+
+    v->prev->next = v->prev =u;
+}
+
+void DLinkedList::addFront(const elem& e){
+    add(header->next, e);
+}
+
+void DLinkedList::addBack(const elem& e){
+    add(trailer, e);
+}
+
+void DLinkedList::remove(DNode* v){
+    auto u=v->prev;
+    auto w =v->next;
+    u->next = w;
+    w->prev = u;
+    delete v;
+}
+
+void DLinkedList::removeFront(){
+    remove(header->next);
+}
+
+void DLinkedList::removeback(){
+    remove(trailer->prev);
+}
