@@ -2,12 +2,12 @@ add_rules("mode.debug", "mode.release")
 set_languages("c++26") -- MSYS2 clang64 下 c++23 或 c++26 均可，c++23 模块支持最稳定
 
 -- 强制指定平台为 mingw（避免默认走 windows/msvc 检测）
-
+add_rules("plugin.compile_commands.autoupdate", {outputdir = "."})
 target("ilovecs")
-    add_rules("plugin.compile_commands.autoupdate", {outputdir = "."})
     set_kind("binary")
     set_plat("mingw")
     add_files("src/*.cpp")
+    add_files("src/datastructure/list/*.cpp")
 
     -- 1. 绑定 MSYS2 clang64 工具链与 SDK 路径
     set_toolchains("llvm", {sdk = "C:/Program Files/msys2/clang64"})

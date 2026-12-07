@@ -85,3 +85,17 @@ void DLinkedList::removeFront(){
 void DLinkedList::removeback(){
     remove(trailer->prev);
 }
+
+void listreverse(DLinkedList& L){
+    DLinkedList T;//temporary  lst
+    while(!L.empty()){
+        auto s=L.front();
+        L.removeFront();
+        T.addFront(s);
+    }
+    while(!T.empty()){
+        auto s=T.front();
+        T.removeFront();
+        T.addBack(s);
+    }
+}

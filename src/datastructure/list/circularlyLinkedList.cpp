@@ -1,4 +1,4 @@
-import std;
+import std.compat;
 using std::string;
 
 typedef string Elem;
@@ -68,4 +68,21 @@ void CircleList::remove(){
     else
         cursor->next = old->next;
     delete old;
+}
+
+namespace my::CircleList{
+    int main(){
+        class CircleList playList;
+        playList.add("Stayin Alive");
+        playList.add("Le Freak");
+        playList.add("Jive Talkin");
+
+        playList.advance();
+        playList.advance();
+        playList.remove();
+        playList.add(
+            "Dico"
+        );
+        return 0;
+    }
 }
