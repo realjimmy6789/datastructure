@@ -1,0 +1,1 @@
+When an algorithm makes two recursive calls, we say that it uses binary recursion.
