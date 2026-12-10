@@ -13,7 +13,7 @@ void deletec(char *str, char ch)
     }
     *q='\0';
 }
-
+namespace{
 int main()
 {
     char str[100] = "hello world, welcome to C programming!";
@@ -28,4 +28,5 @@ int main()
     printf("删除字符 '%c' 后的字符串为：%s\n", ch, str);
 
     return 0;
+}
 }
