@@ -1,5 +1,7 @@
+module;
+export module Anystack;
 import  std;
-template <typename E>
+export template <typename E>
 class ArrayStack{
     enum {DEF_CAPACITY=100};
 public:
