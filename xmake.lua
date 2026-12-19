@@ -1,4 +1,4 @@
-add_rules("mode.debug", "mode.release")
+add_rules("mode.release")
 set_languages("c++26") -- MSYS2 clang64 下 c++23 或 c++26 均可，c++23 模块支持最稳定
 add_links("curl")
 -- 强制指定平台为 mingw（避免默认走 windows/msvc 检测）
