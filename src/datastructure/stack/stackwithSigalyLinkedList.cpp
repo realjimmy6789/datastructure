@@ -26,3 +26,15 @@ bool LinkStack::empty() const{
     return n==0;
 }
 
+const Elem& LinkStack::top() const{
+    return S.front();
+}
+
+void LinkStack::push(const Elem& e){
+    ++n;
+    S.addFront(e);
+}
+
+void LinkStack::pop(){
+    S.removeFront();
+}
