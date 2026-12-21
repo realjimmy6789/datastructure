@@ -23,7 +23,7 @@ auto isHtmlMatch(const std::vector<std::string>& tags){
     typedef std::vector<std::string>::const_iterator Iter;
     
     for (Iter p=tags.begin();p!=tags.end();++p){
-        if(p->at(1)!='/')
+        if(p->at(1)!='/')//the second char
             S.push(*p);
         else{
             if(S.empty()) return false;//nothing to mathch
@@ -31,7 +31,7 @@ auto isHtmlMatch(const std::vector<std::string>& tags){
             auto close = p->substr(2);
             if(open.compare(close)!=0){
                 return false;
-            }else S.top();
+            }else S.pop();
         }
     }
     if(S.empty()) return true;//everyting matched
