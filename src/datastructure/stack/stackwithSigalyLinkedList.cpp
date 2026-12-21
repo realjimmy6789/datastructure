@@ -1,7 +1,9 @@
+export module LinkStack;
 import std;
 import SinglyLinkedList;
 typedef std::string Elem;
-class LinkStack{
+
+export class LinkStack{
   public:
     LinkStack();
     int size() const;

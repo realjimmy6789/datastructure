@@ -1,5 +1,6 @@
 import std;
-auto getHtmlTags(){
+import LinkStack;
+auto getHtmlTags(){//store htmltags into vec of strings
     std::vector<std::string> tags;
     std::string line;
     while(getline(std::cin,line)){
@@ -15,4 +16,24 @@ auto getHtmlTags(){
         }
     }
     return tags;
+}
+
+auto isHtmlMatch(const std::vector<std::string>& tags){
+    LinkStack S;
+    typedef std::vector<std::string>::const_iterator Iter;
+    
+    for (Iter p=tags.begin();p!=tags.end();++p){
+        if(p->at(1)!='/')
+            S.push(*p);
+        else{
+            if(S.empty()) return false;//nothing to mathch
+            std::string open = S.top().substr(1);
+            auto close = p->substr(2);
+            if(open.compare(close)!=0){
+                return false;
+            }else S.top();
+        }
+    }
+    if(S.empty()) return true;//everyting matched
+    else return false;
 }
